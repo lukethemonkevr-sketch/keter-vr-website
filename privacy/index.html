@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Keter VR privacy policy</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%231f2a37'/%3E%3Ctext x='32' y='43' text-anchor='middle' font-size='34' font-family='Arial' font-weight='700' fill='white'%3EG%3C/text%3E%3C/svg%3E">
+<style>
+/* VOICE: formal, precise, trustworthy legal document.
+   IDEA: a well-set policy page from an established software company.
+   PICTURE: the document itself, with a tidy summary table and section index.
+   COLOUR and TYPE: white, near-black ink, one dark slate accent; Inter throughout.
+   LAYOUT: slim top bar, title block, two columns (index + text) above 900px, single column below. */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f1114);--soft:light-dark(#f6f7f9,#171a1f);--ink:light-dark(#111418,#e8eaed);--mute:light-dark(#5b6370,#9aa3ae);--line:light-dark(#e3e6ea,#2a2f36);--acc:light-dark(#1f2a37,#c7d0db)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+a{color:var(--acc);text-underline-offset:3px}
+a:focus-visible{outline:2px solid var(--acc);outline-offset:2px;border-radius:3px}
+.hero{background:radial-gradient(ellipse at 50% 55%,#2a2840 0%,#16151f 55%,#0d0c12 100%);color:#fff;padding:22px max(5vw,16px) clamp(70px,12vw,140px)}
+.bar{max-width:1120px;margin:0 auto;display:flex;justify-content:space-between;align-items:center;gap:12px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:700;letter-spacing:.06em;font-size:15px}
+.mark{width:30px;height:30px;border-radius:7px;background:#fff;color:#16151f;display:grid;place-items:center;font-weight:800;font-size:17px}
+.game{color:#b9b6c9;font-size:14px}
+.title{text-align:center;margin-top:clamp(60px,10vw,120px)}
+h1{font-size:clamp(38px,6vw,64px);line-height:1.05;margin:0;letter-spacing:-.02em;text-shadow:0 4px 24px rgba(0,0,0,.5)}
+.title p{margin:14px 0 0;color:#b9b6c9}
+.page{max-width:1120px;margin:0 auto;padding:clamp(28px,4vw,56px) max(5vw,16px);display:grid;grid-template-columns:220px minmax(0,1fr);gap:56px}
+aside nav{position:sticky;top:24px;display:flex;flex-direction:column;gap:2px;font-size:14px}
+aside a{color:var(--mute);text-decoration:none;padding:7px 10px;border-left:2px solid var(--line)}
+aside a:hover{color:var(--ink);border-left-color:var(--acc)}
+article{max-width:720px}
+h2{font-size:22px;line-height:1.25;margin:44px 0 10px;letter-spacing:-.01em}
+h2:first-of-type{margin-top:0}
+article p,article li{color:var(--ink)}
+ul{padding-left:1.2em}li{margin:6px 0}
+.summary{border:1px solid var(--line);border-radius:10px;padding:20px 24px;background:var(--soft);margin-bottom:40px}
+.summary h2{margin:0 0 8px;font-size:18px}
+.summary ul{margin:0}
+table{width:100%;border-collapse:collapse;font-size:15px;margin:12px 0 6px}
+th,td{text-align:left;padding:11px 12px;border-bottom:1px solid var(--line);vertical-align:top;line-height:1.55}
+th{font-size:13px;font-weight:600;color:var(--mute);background:var(--soft)}
+footer{border-top:1px solid var(--line);color:var(--mute);font-size:14px;padding:28px max(5vw,16px)}
+footer .in{max-width:1120px;margin:0 auto}
+html{scroll-padding-top:24px}
+@media(max-width:900px){.page{grid-template-columns:1fr;gap:24px}aside nav{position:static;flex-direction:row;overflow-x:auto;padding-bottom:6px}aside a{flex:none;border:1px solid var(--line);border-radius:999px;padding:8px 14px}}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;font-weight:600;color:var(--mute)}.stack td:empty{display:none}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<header class="hero">
+  <div class="bar"><a class="logo" href="/" style="color:#fff;text-decoration:none"><span class="mark">G</span>GILLA MODS</a><a class="game" href="/" style="text-decoration:none">← Back to Keter VR</a></div>
+  <div class="title"><h1>Privacy Policy</h1><p>Keter VR · Effective December 10, 2026</p></div>
+</header>
+
+<div class="page">
+  <aside><nav aria-label="Sections">
+    <a href="#intro">Introduction</a><a href="#collect">Information we collect</a><a href="#use">How we use information</a><a href="#share">Sharing and third parties</a><a href="#retention">Retention and security</a><a href="#children">Children's privacy</a><a href="#rights">Your rights and choices</a><a href="#intl">International users</a><a href="#changes">Changes to this policy</a><a href="#contact">Contact</a>
+  </nav></aside>
+
+  <article>
+    <div class="summary">
+      <h2>Summary</h2>
+      <ul>
+        <li>We do not sell, rent or trade personal information.</li>
+        <li>Keter VR contains no advertising or advertising trackers.</li>
+        <li>Microphone audio is used only for in-game features and is not recorded or stored by us.</li>
+        <li>Hand tracking is processed on your device by the headset platform.</li>
+        <li>Game progress and settings are stored locally on your device.</li>
+      </ul>
+    </div>
+
+    <h2 id="intro">Introduction</h2>
+    <p>This Privacy Policy describes how information is collected, used and protected when you use Keter VR (the "Application"), a virtual reality application for Meta Quest devices. In this policy, "we", "us" and "our" refer to Gilla Mods, the developer, publisher and owner of Keter VR. By using the Application, you agree to the practices described in this policy.</p>
+
+    <h2 id="collect">Information we collect</h2>
+    <p>The Application is designed to collect as little information as possible. The categories below describe what may be processed while you use it.</p>
+    <table class="stack">
+      <thead><tr><th>Category</th><th>Purpose</th><th>Storage</th></tr></thead>
+      <tbody>
+        <tr><td>Microphone audio</td><td>In-game voice features, only after you grant microphone permission.</td><td>Not recorded or stored by us.</td></tr>
+        <tr><td>Hand and controller tracking</td><td>Interaction and movement within the Application.</td><td>Processed on-device by the platform; not stored by us.</td></tr>
+        <tr><td>Game progress and settings</td><td>Saving progress and preferences.</td><td>Stored locally on your device.</td></tr>
+        <tr><td>Technical and diagnostic data (device model, operating system and app version, performance and crash reports)</td><td>Maintaining stability and fixing errors.</td><td>Retained only as long as needed for that purpose.</td></tr>
+        <tr><td>Platform username</td><td>Displaying your name and connecting you to sessions, if online features are used.</td><td>Used only during online play.</td></tr>
+      </tbody>
+    </table>
+    <p>We do not request or collect your name, postal address, phone number, payment information, photographs, contacts or precise location.</p>
+
+    <h2 id="use">How we use information</h2>
+    <ul>
+      <li>To provide and operate the Application's features.</li>
+      <li>To diagnose technical problems and improve performance.</li>
+      <li>To maintain a safe and fair experience and to enforce our terms.</li>
+      <li>To comply with legal obligations.</li>
+    </ul>
+    <p>We do not use information for advertising or profiling, and we do not sell or rent it.</p>
+
+    <h2 id="share">Sharing and third parties</h2>
+    <p>The Application relies on third-party platforms that may process technical information under their own privacy policies:</p>
+    <ul>
+      <li><strong>Meta Platforms, Inc.</strong>: device platform, store, hand tracking and platform services. <a href="https://www.meta.com/legal/quest/privacy-policy/">Meta Quest Privacy Policy</a></li>
+      <li><strong>Unity Technologies</strong>: game engine, which may collect anonymous performance and crash data. <a href="https://unity.com/legal/game-player-and-app-user-privacy-policy">Unity Player Privacy Policy</a></li>
+    </ul>
+    <p>We may also disclose information if required by law, to protect the rights and safety of users, or as part of a transfer of the Application to a new owner, in which case this policy will continue to apply.</p>
+
+    <h2 id="retention">Retention and security</h2>
+    <p>Most information remains on your device and is never transmitted to us. Diagnostic data is retained only for as long as necessary to resolve issues and is then deleted. We take reasonable technical and organisational measures to protect information; however, no method of transmission or storage is completely secure.</p>
+
+    <h2 id="children">Children's privacy</h2>
+    <p>The Application is not directed to children under the age of 13 and follows the age requirements of the Meta Quest platform. We do not knowingly collect personal information from children under 13. If you believe a child under 13 has provided personal information, please contact us and it will be deleted promptly.</p>
+
+    <h2 id="rights">Your rights and choices</h2>
+    <ul>
+      <li><strong>Microphone:</strong> you may revoke access at any time in your headset settings under Privacy and Permissions.</li>
+      <li><strong>Hand tracking:</strong> you may disable it in your headset's Movement Tracking settings and use controllers instead.</li>
+      <li><strong>Local data:</strong> you may delete saved progress by uninstalling the Application or clearing its storage.</li>
+      <li><strong>Access and deletion:</strong> you may request access to, correction of, or deletion of any personal information we hold about you.</li>
+    </ul>
+    <p>Depending on where you live, including under the EU and UK General Data Protection Regulation and the California Consumer Privacy Act, you may have additional rights. We will honour these rights as required by applicable law.</p>
+
+    <h2 id="intl">International users</h2>
+    <p>Third-party platforms used by the Application may process information in countries other than your own. Such processing is governed by those providers' privacy policies and applicable data protection safeguards.</p>
+
+    <h2 id="changes">Changes to this policy</h2>
+    <p>We may update this Privacy Policy from time to time. Changes will be posted on this page with a revised effective date. Continued use of the Application after changes are posted constitutes acceptance of the updated policy.</p>
+
+    <h2 id="contact">Contact</h2>
+    <p>For questions about this Privacy Policy or to make a privacy request, please contact us through the developer support link on the Keter VR page of the Meta Horizon Store, or reach Gilla Mods through its official channels. We aim to respond within 30 days.</p>
+  </article>
+</div>
+
+<footer><div class="in">© 2026 Gilla Mods. All rights reserved. Keter VR is a game by Gilla Mods.</div></footer>
+</body>
+</html>

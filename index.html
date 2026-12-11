@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Keter VR</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%23e0231b'/%3E%3Ctext x='32' y='43' text-anchor='middle' font-size='34' font-family='Arial' font-weight='700' fill='white'%3EK%3C/text%3E%3C/svg%3E">
+<style>
+/* VOICE: tense, cinematic, confident; a real studio's game page.
+   IDEA: a containment facility in alarm: red emergency light, hazard tape, warning plates.
+   PICTURE: the new KETER key art fills the first screen.
+   COLOUR and TYPE: near-black, alarm red #e0231b, hazard yellow #ffc400; Oswald titles, Inter body.
+   LAYOUT: nav, full-bleed hero, features grid, two mode panels, gallery scroller, FAQ, final call, footer. */
+:root{color-scheme:dark;--bg:#0a0a0b;--panel:#141416;--line:#26262a;--ink:#f0efec;--mute:#a3a3a8;--red:#e0231b;--y:#ffc400}
+:root[data-theme=light],:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Oswald,Impact,sans-serif;font-weight:700;line-height:1.05;margin:0;text-wrap:balance;text-transform:uppercase}
+a{color:inherit}
+.band{padding:clamp(48px,7vw,96px) max(5vw,16px)}
+.wrap{max-width:1180px;margin:0 auto}
+.stripe{height:12px;background:repeating-linear-gradient(-45deg,var(--y) 0 16px,#111 16px 32px)}
+nav.top{position:absolute;inset:0 0 auto 0;z-index:3;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:16px max(5vw,16px)}
+.brand{display:flex;align-items:center;gap:10px;font:700 18px Oswald,sans-serif;letter-spacing:.04em;text-decoration:none}
+.brand img{width:40px;height:40px;border-radius:50%}
+.links{display:flex;gap:6px;flex-wrap:wrap}
+.links a{text-decoration:none;font-size:14px;padding:10px 12px;border-radius:6px;color:#ddd}
+.links a:hover{background:rgba(255,255,255,.08)}
+.hero{position:relative;background:#000}
+.art{position:relative}.art img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover}
+.art::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.6) 0,rgba(0,0,0,0) 18%,rgba(0,0,0,0) 70%,#0a0a0b 100%)}
+.hero .in{position:relative;z-index:2;width:100%;max-width:1180px;margin:-4vw auto 0;padding:0 max(5vw,16px) clamp(36px,6vw,64px)}
+.pills{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}
+.pill{font:600 13px Inter,sans-serif;padding:6px 12px;border-radius:999px;background:rgba(0,0,0,.6);border:1px solid rgba(255,255,255,.18)}
+.pill.r{background:var(--red);border-color:var(--red)}
+.hero p{max-width:36em;font-size:18px;color:#e2e1dd;margin:0 0 24px}
+.btns{display:flex;gap:12px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:0 26px;border-radius:8px;font:700 17px Oswald,sans-serif;letter-spacing:.05em;text-transform:uppercase;text-decoration:none;border:2px solid transparent}
+.btn.p{background:var(--red);color:#fff}.btn.p:hover{background:#ff3a2f}
+.btn.s{border-color:rgba(255,255,255,.4);color:#fff;background:rgba(0,0,0,.35)}.btn.s:hover{border-color:#fff}
+.btn:focus-visible,.links a:focus-visible,summary:focus-visible{outline:3px solid var(--y);outline-offset:3px}
+.kicker{color:var(--red);font:700 15px Oswald,sans-serif;letter-spacing:.12em;text-transform:uppercase;margin-bottom:10px}
+h2{font-size:clamp(34px,4.6vw,52px)}
+.intro{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(28px,5vw,64px);align-items:center}
+.intro p{color:#cfcec9;font-size:18px;max-width:34em}
+.intro img{width:100%;border-radius:12px;border:1px solid var(--line);box-shadow:0 30px 80px rgba(224,35,27,.18)}
+.facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:10px;overflow:hidden;margin-top:24px}
+.facts div{background:var(--panel);padding:14px 16px}
+.facts b{display:block;font:500 13px Inter,sans-serif;color:var(--mute)}
+.facts span{font:700 20px Oswald,sans-serif;text-transform:uppercase}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:16px;margin-top:32px}
+.card{background:var(--panel);border:1px solid var(--line);border-top:3px solid var(--red);border-radius:10px;padding:24px}
+.card svg{width:34px;height:34px;color:var(--y);margin-bottom:14px}
+.card h3{font-size:22px;margin-bottom:8px}
+.card p{margin:0;color:var(--mute)}
+.modes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:32px}
+.mode{position:relative;border-radius:14px;overflow:hidden;min-height:340px;display:flex;align-items:flex-end;padding:28px;border:1px solid var(--line);background:linear-gradient(180deg,rgba(10,10,11,.1),rgba(10,10,11,.95)),var(--img) center/cover}
+.mode .n{position:absolute;top:20px;left:24px;font:700 14px Oswald,sans-serif;letter-spacing:.12em;color:var(--y)}
+.mode h3{font-size:34px;margin-bottom:8px}
+.mode p{margin:0;color:#d4d3cf;max-width:30em}
+.gal{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:12px;margin-top:28px}
+.gal figure{flex:0 0 min(86%,720px);scroll-snap-align:start;margin:0}
+.gal img{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:12px;border:1px solid var(--line);display:block;background:#111}
+.gal figcaption{color:var(--mute);font-size:14px;margin-top:8px}
+.galnav{display:flex;gap:8px;justify-content:flex-end;margin-top:-56px;margin-bottom:20px}
+.galnav button{width:46px;height:46px;border-radius:50%;border:1px solid var(--line);background:var(--panel);color:var(--ink);font-size:20px;cursor:pointer}
+.galnav button:hover{border-color:var(--red)}
+details{background:var(--panel);border:1px solid var(--line);border-radius:10px;margin-top:10px}
+summary{cursor:pointer;list-style:none;padding:18px 22px;font:600 17px Inter,sans-serif;display:flex;justify-content:space-between;gap:12px}
+summary::after{content:"+";color:var(--red);font-size:22px;line-height:1}
+details[open] summary::after{content:"–"}
+details p{margin:0;padding:0 22px 20px;color:var(--mute)}
+.final{text-align:center;background:radial-gradient(ellipse at 50% 40%,rgba(224,35,27,.28),transparent 60%),var(--bg)}
+.final p{color:#cfcec9;font-size:18px;margin:14px auto 26px;max-width:32em}
+.final .btns{justify-content:center}
+footer{border-top:1px solid var(--line);padding:32px max(5vw,16px);color:var(--mute);font-size:14px}
+footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;align-items:center}
+footer a{color:#ddd}
+.soon{font-size:14px;color:var(--mute);margin-top:12px}
+@media(max-width:860px){.intro,.modes{grid-template-columns:1fr}.links a:not(.keep){display:none}.galnav{margin-top:0}}
+@media(max-width:600px){.hero .in{margin-top:0}.art img{aspect-ratio:4/3;object-position:12% center}.facts{grid-template-columns:1fr 1fr}}
+@media(prefers-reduced-motion:no-preference){.alarm{animation:al 2.4s ease-in-out infinite}@keyframes al{50%{opacity:.35}}}
+html{scroll-behavior:smooth;scroll-padding-top:20px}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header class="hero" id="top">
+  <nav class="top" aria-label="Main">
+    <a class="brand" href="#top"><img src="img/logo.jpg" alt="">KETER VR</a>
+    <div class="links"><a href="#about">About</a><a href="#features">Features</a><a href="#modes">Modes</a><a href="#gallery">Gallery</a><a href="#faq">FAQ</a><a class="keep" href="/privacy/">Privacy</a></div>
+  </nav>
+  <div class="art"><img src="img/hero.jpg" alt="Keter VR key art: KETER VR, containment has failed, with a glitching emblem in a red-lit facility atrium"></div>
+  <div class="in">
+    <div class="pills"><span class="pill r"><span class="alarm">●</span> Containment breach</span><span class="pill">VR horror</span><span class="pill">Single-player</span><span class="pill">Multiplayer</span><span class="pill">Meta Quest</span></div>
+    <p>Step inside a sealed containment facility where something has gotten loose. Survive alone or with friends. Every corridor hides danger, every sound matters, and every mistake could be your last.</p>
+    <div class="btns"><a class="btn p" href="#play">Get Keter VR</a><a class="btn s" href="#modes">Explore modes</a></div>
+  </div>
+</header>
+<div class="stripe"></div>
+
+<section class="band" id="about"><div class="wrap intro">
+  <div>
+    <div class="kicker">Object class: Keter</div>
+    <h2>The facility is no longer safe</h2>
+    <p>Alarms are screaming. The doors are failing. One by one, the rooms turn against you. In Keter VR you don't watch the horror, you stand inside it. Lean around corners, hold your breath and decide when to run.</p>
+    <div class="facts">
+      <div><b>Platform</b><span>Meta Quest</span></div>
+      <div><b>Genre</b><span>VR horror survival</span></div>
+      <div><b>Modes</b><span>Solo + multiplayer</span></div>
+      <div><b>Studio</b><span>Gilla Mods</span></div>
+    </div>
+  </div>
+  <img src="img/poster.jpg" alt="Keter VR poster: a glitching containment emblem glowing red above the word KETER" loading="lazy">
+</div></section>
+
+<section class="band" id="features" style="background:#0e0e10"><div class="wrap">
+  <div class="kicker">Game features</div>
+  <h2>Built for fear in VR</h2>
+  <div class="grid">
+    <div class="card"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 9a3 3 0 0 1 3-3h14a3 3 0 0 1 3 3v6a3 3 0 0 1-3 3h-4l-3-3-3 3H5a3 3 0 0 1-3-3z"/></svg><h3>Full VR immersion</h3><p>Look around, lean into dark hallways and react in real time inside a hostile facility.</p></div>
+    <div class="card"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 13V5a2 2 0 1 1 4 0v6m0-1a2 2 0 1 1 4 0v2m0-1a2 2 0 1 1 4 0v4a6 6 0 0 1-6 6h-1a7 7 0 0 1-6-3l-3-5a2 2 0 0 1 3-2l1 1"/></svg><h3>Hand tracking</h3><p>Play with controllers or your own hands. Grab, push and point naturally.</p></div>
+    <div class="card"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v4"/></svg><h3>Voice features</h3><p>Use your microphone to talk to your team. Just remember: the facility can hear you too.</p></div>
+    <div class="card"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2 2 21h20zM12 9v5M12 17.5v.5"/></svg><h3>Real tension</h3><p>Sudden breaches, failing lights and sounds in the dark keep you on edge the whole time.</p></div>
+    <div class="card"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="8" r="3"/><circle cx="17" cy="9" r="2.5"/><path d="M3 20a6 6 0 0 1 12 0M14 20a4 4 0 0 1 7 0"/></svg><h3>Play with friends</h3><p>Team up in multiplayer and try to make it out together, or not at all.</p></div>
+    <div class="card"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 20v-7a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v7M4 20h16M9 11V6a3 3 0 0 1 6 0v5"/></svg><h3>Seated or standing</h3><p>Play the way that's comfortable for you, sitting down or on your feet.</p></div>
+  </div>
+</div></section>
+
+<section class="band" id="modes"><div class="wrap">
+  <div class="kicker">Choose your mode</div>
+  <h2>Survive alone or together</h2>
+  <div class="modes">
+    <div class="mode" style="--img:url(img/hero.jpg)"><span class="n">Mode 01</span><div><h3>Single-player</h3><p>Explore the facility alone with no backup. Manage what you find and trust only your instincts.</p></div></div>
+    <div class="mode" style="--img:url(img/poster.jpg)"><span class="n">Mode 02</span><div><h3>Multiplayer</h3><p>Team up and stay alive under pressure. Talk, plan and run together while the facility gets more dangerous.</p></div></div>
+  </div>
+</div></section>
+
+<section class="band" id="gallery" style="background:#0e0e10"><div class="wrap">
+  <div class="kicker">Gallery</div>
+  <h2>Inside the breach</h2>
+  <div class="gal" id="gal" tabindex="0" aria-label="Gallery">
+    <figure><img src="img/hero.jpg" alt="Keter VR key art: the facility atrium under red alarm lights" loading="lazy"><figcaption>The atrium, after the breach</figcaption></figure>
+    <figure><img src="img/poster.jpg" alt="Keter VR poster with glitching emblem" loading="lazy" style="object-fit:contain;background:#000"><figcaption>Official poster</figcaption></figure>
+    <figure><img src="img/logo.jpg" alt="Keter VR emblem in a hazard-stripe ring" loading="lazy" style="object-fit:contain;background:#000"><figcaption>The Keter VR emblem</figcaption></figure>
+  </div>
+  <div class="galnav"><button id="prev" aria-label="Previous picture">‹</button><button id="next" aria-label="Next picture">›</button></div>
+</div></section>
+
+<section class="band" id="faq"><div class="wrap" style="max-width:860px">
+  <div class="kicker">FAQ</div>
+  <h2>Before you step inside</h2>
+  <details><summary>What headsets does Keter VR work on?</summary><p>Keter VR is made for Meta Quest headsets.</p></details>
+  <details><summary>Is there single-player and multiplayer?</summary><p>Yes. You can survive the breach on your own or team up with other players.</p></details>
+  <details><summary>Is it scary?</summary><p>Yes. Keter VR is a horror game built around tension, darkness and things that move when you're not looking.</p></details>
+  <details><summary>Can I play sitting down?</summary><p>Yes. You can play seated or standing.</p></details>
+  <details><summary>Do I need controllers?</summary><p>No. Keter VR supports both controllers and hand tracking.</p></details>
+  <details><summary>Where can I read the privacy policy?</summary><p>Right here: <a href="/privacy/">Keter VR Privacy Policy</a>.</p></details>
+</div></section>
+
+<div class="stripe"></div>
+<section class="band final" id="play"><div class="wrap">
+  <div class="kicker">Breach in progress</div>
+  <h2>Prepare for the breach</h2>
+  <p>Survive the facility. Escape the unknown. Stay alive.</p>
+  <div class="btns"><a class="btn p" href="https://www.meta.com/experiences/">Find it on the Meta Horizon Store</a></div>
+  <p class="soon">Search "Keter VR" on your Quest headset's store.</p>
+</div></section>
+
+<footer><div class="wrap">
+  <span>© 2026 Gilla Mods. Keter VR is a game by Gilla Mods.</span>
+  <span><a href="/privacy/">Privacy Policy</a></span>
+</div></footer>
+
+<script>
+{
+  const g = document.getElementById('gal');
+  const step = d => { const f = g.querySelector('figure'); g.scrollBy({left: d * (f.offsetWidth + 16), behavior: 'smooth'}); };
+  document.getElementById('prev').addEventListener('click', () => step(-1));
+  document.getElementById('next').addEventListener('click', () => step(1));
+  g.addEventListener('keydown', e => { if (e.key === 'ArrowLeft') step(-1); if (e.key === 'ArrowRight') step(1); });
+}
+</script>
+</body>
+</html>
